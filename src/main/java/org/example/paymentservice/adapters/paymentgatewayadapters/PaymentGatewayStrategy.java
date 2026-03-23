@@ -1,0 +1,30 @@
+package org.example.paymentservice.adapters.paymentgatewayadapters;
+
+import org.example.paymentservice.adapters.paymentgatewayadapters.razorpay.RazorpayPaymentGatewayAdapter;
+import org.example.paymentservice.adapters.paymentgatewayadapters.stripe.StripePaymentGatewayAdapter;
+import org.springframework.stereotype.Service;
+
+import java.util.Random;
+@Service
+public class PaymentGatewayStrategy {
+
+    // private static Random random = new Random();
+    private final RazorpayPaymentGatewayAdapter razorpayPaymentGatewayAdapter; 
+    public PaymentGatewayStrategy(RazorpayPaymentGatewayAdapter razorpayPaymentGatewayAdapter){
+        this.razorpayPaymentGatewayAdapter = razorpayPaymentGatewayAdapter;
+    }
+
+    public PaymentGatewayAdapter getPaymentGateway(){
+
+        return razorpayPaymentGatewayAdapter;
+
+
+        // int isEven = random.nextInt(100);
+
+        // if(isEven % 2 == 0){
+        //     return new RazorpayPaymentGatewayAdapter();
+        // }else{
+        //     return new StripePaymentGatewayAdapter();
+        // }
+    }
+}
